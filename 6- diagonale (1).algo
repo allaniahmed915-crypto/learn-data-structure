@@ -1,0 +1,59 @@
+ALGORITHME matrice_noms
+
+VAR
+    m : TABLEAU[N][M] DE CHAINE
+    i, j, c : ENTIER
+
+DEBUT
+    ECRIRE("Donner un nom pour placer dans le diagonale : ")
+    LIRE(name)
+
+    POUR i ← 0 A N-1 FAIRE
+        POUR j ← 0 A M-1 FAIRE
+            POUR c ← 0 A name.length FAIRE
+                m[i][j] := name[c]
+            FINPOUR
+        FINPOUR
+    FINPOUR
+
+    si c < name.length ALORS
+        write("your name is bigger than the diagonal")
+    FINSI
+
+FIN
+
+###############################
+
+ALGORITHME matrice_diagonale_nom
+
+VAR
+    m : TABLEAU[0..N-1][0..M-1] DE CHAINE
+    i : ENTIER
+    name : CHAINE
+
+DEBUT
+
+    ECRIRE("Donner un nom : ")
+    LIRE(name)
+
+    POUR i ← 0 A N-1 FAIRE
+        POUR j ← 0 A M-1 FAIRE
+            m[i][j] ← 0
+        FINPOUR
+    FINPOUR
+
+    POUR i ← 0 A MIN(N, M) - 1 FAIRE
+
+        SI i < LONGUEUR(name) ALORS
+            m[i][i] ← name[i]
+        SINON
+            m[i][i] ← "*"
+        FINSI
+
+    FINPOUR
+
+    SI LONGUEUR(name) > MIN(N, M) ALORS
+        ECRIRE("Nom trop long pour la diagonale")
+    FINSI
+
+FIN

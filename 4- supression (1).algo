@@ -1,0 +1,92 @@
+ALGORITHM deletion_array
+
+VAR
+tab : ARRAY_OF INTEGER[N]
+i, j, pos : INTEGER
+size : INTEGER
+
+BEGIN
+
+size ← N
+
+// lecture du tableau
+FOR i FROM 0 TO size - 1 DO
+    READ(tab[i])
+END_FOR
+
+WRITE("give the position to delete")
+READ(pos)
+
+// décalage à gauche
+j ← pos
+WHILE j < size - 1 DO
+    tab[j] ← tab[j + 1]
+    j ← j + 1
+END_WHILE
+
+// réduire la taille
+size ← size - 1
+
+// affichage du nouveau tableau
+FOR i FROM 0 TO size - 1 DO
+WRITE(tab[i])
+END_FOR
+
+END
+
+#############################
+ALGORITHM deletion_by_value
+
+VAR
+tab : ARRAY_OF INTEGER[N]
+i, pos, x : INTEGER
+size : INTEGER
+
+BEGIN
+
+    size ← N
+
+    // lecture du tableau
+    FOR i FROM 0 TO size - 1 DO
+    READ(tab[i])
+    END_FOR
+
+    WRITE("give the value to delete")
+    READ(x)
+
+    pos ← search(tab, size, x)
+
+    IF pos = -1 THEN
+        WRITE("Value not found")
+
+    ELSE
+        // décalage à gauche à partir de pos  
+        FOR i FROM pos TO size - 1 DO  
+            tab[i] ← tab[i + 1]  
+        END_FOR  
+
+        size ← size - 1  
+
+        WRITE("New array:")  
+        FOR i FROM 0 TO size - 1 DO  
+            WRITE(tab[i])  
+        END_FOR  
+    END_IF
+END
+
+FUNCTION search(tab : ARRAY_OF INTEGER, size : INTEGER, x : INTEGER) : INTEGER
+
+VAR
+i : INTEGER
+
+BEGIN
+
+FOR i FROM 0 TO size - 1 DO
+    IF tab[i] = x THEN
+        RETURN i
+    END_IF
+END_FOR
+
+RETURN -1
+
+END

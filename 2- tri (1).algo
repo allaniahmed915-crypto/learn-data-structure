@@ -1,0 +1,30 @@
+ALGORITHME tri_bulle_optimise
+
+VAR
+    T : TABLEAU[1..N] D'ENTIER
+    i, j, temp : ENTIER
+    permute : BOOLEEN
+
+DEBUT
+
+    POUR i ← 1 A N-1 FAIRE
+        permute ← FAUX
+
+        POUR j ← 1 A N-i FAIRE
+
+            SI T[j] > T[j+1] ALORS
+                temp ← T[j]
+                T[j] ← T[j+1]
+                T[j+1] ← temp
+                permute ← VRAI
+            FINSI
+
+        FINPOUR
+
+        SI permute = FAUX ALORS
+            QUITTER
+        FINSI
+
+    FINPOUR
+
+FIN

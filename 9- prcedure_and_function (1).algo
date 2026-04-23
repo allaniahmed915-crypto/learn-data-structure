@@ -1,0 +1,75 @@
+PROCEDURE procedure_name(List_parameters)
+VAR
+    declarations
+BEGIN
+    instructions
+END
+
+#################
+
+FUNCTION function_name(args) : return_type
+VAR
+    declarations
+BEGIN
+    instructions
+    RETURN value ;
+END
+
+#################
+
+PROCEDURE hello(name : STRING)
+VAR
+    //declarations
+BEGIN
+    WRITE("hello", name);
+END
+
+##################
+
+FUNCTION add(a : INTEGER, b : INTEGER) : INTEGER
+//FUNCTION add(a, b : INTEGER) : INTEGER
+VAR
+    result : INTEGER
+BEGIN
+    result ← a + b
+    RETURN result
+END
+
+###################
+proc or funct ?
+VAR
+    x, y, sum : INTEGER
+
+BEGIN
+    x ← 2
+    y ← 3
+    sum ← add(x, y)
+    WRITE(sum)
+END
+
+################### CALL #############
+hello("gomycode")
+add(10,0)
+
+################## Global & Local #########
+
+PROCEDURE increment()
+VAR
+    localValue : INTEGER
+BEGIN
+    localValue ← 1
+    globalCounter ← globalCounter + localValue
+END
+
+ALGORITHM TEST
+VAR
+    globalCounter : INTEGER
+BEGIN
+    globalCounter ← 0
+
+    increment()
+    increment()
+
+    WRITE(globalCounter)
+    WRITE(localValue) //wrong
+END

@@ -1,0 +1,68 @@
+ALGORITHME palindrome_do_while
+
+VAR
+    ch : CHAINE
+    i, j : ENTIER
+    estPalindrome : BOOLEEN
+
+DEBUT
+    ECRIRE("Entrer une chaine : ")
+    LIRE(ch)
+
+    i ← 1
+    j ← LONGUEUR(ch)
+    estPalindrome ← VRAI
+
+    REPETER
+
+        SI ch[i] ≠ ch[j] ALORS
+            estPalindrome ← FAUX
+        FINSI
+
+        i ← i + 1
+        j ← j - 1
+
+    JUSQUA (i ≥ j OU estPalindrome = FAUX)
+
+    SI estPalindrome = VRAI ALORS
+        ECRIRE("Palindrome")
+    SINON
+        ECRIRE("Non palindrome")
+    FINSI
+
+FIN
+
+##################################
+
+ALGORITHME palindrome_for
+
+VAR
+    ch : CHAINE
+    i, j : ENTIER
+    estPalindrome : BOOLEEN
+
+DEBUT
+    ECRIRE("Entrer une chaine : ")
+    LIRE(ch)
+
+    estPalindrome ← VRAI
+    j ← LONGUEUR(ch)
+
+    POUR i ← 1 A LONGUEUR(ch) / 2 FAIRE
+
+        SI ch[i] ≠ ch[j] ALORS
+            estPalindrome ← FAUX
+            BREAK
+        FINSI
+
+        j ← j - 1
+
+    FINPOUR
+
+    SI estPalindrome = VRAI ALORS
+        ECRIRE("Palindrome")
+    SINON
+        ECRIRE("Non palindrome")
+    FINSI
+
+FIN

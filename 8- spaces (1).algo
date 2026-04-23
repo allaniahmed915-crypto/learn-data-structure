@@ -1,0 +1,36 @@
+ALGORITHM clean_spaces
+
+VAR
+    ch, result : STRING
+    i : INTEGER
+    inSpace : BOOLEAN
+
+BEGIN
+
+    WRITE("Enter a sentence: ")
+    READ(ch)
+
+    result ← ""
+    inSpace ← TRUE
+
+    FOR i FROM 0 TO LENGTH(ch) - 1 DO
+
+        IF ch[i] ≠ ' ' THEN
+            result ← result + ch[i]
+            inSpace ← FALSE
+        ELSE
+            IF inSpace = FALSE THEN
+                result ← result + ' '
+                inSpace ← TRUE
+            END_IF
+        END_IF
+
+    END_FOR
+
+    IF LENGTH(result) > 0 AND result[LENGTH(result)-1] = ' ' THEN
+        result ← SUBSTRING(result, 0, LENGTH(result)-1)
+    END_IF
+
+    WRITE(result)
+
+END

@@ -1,0 +1,54 @@
+PROCEDURE remplir_table(tab : ARRAY OF INTEGER, size : INTEGER)
+VAR
+    i : INTEGER
+BEGIN
+    FOR i FROM 0 TO size-1 DO
+        READ(tab[i])
+    END_FOR
+END
+
+ALGORITHM distinct_sum
+VAR
+    A[0..N-1], B[0..M-1] : ARRAY OF INTEGER
+    i, j, sum : INTEGER
+    found : BOOLEAN
+BEGIN
+
+    remplir_table(A, N)
+    remplir_table(B, M)
+
+    sum ← 0
+
+    // elements in A not in B
+    FOR i FROM 0 TO N-1 DO
+        found ← FALSE
+
+        FOR j FROM 0 TO M-1 DO
+            IF A[i] = B[j] THEN
+                found ← TRUE
+            END_IF
+        END_FOR
+
+        IF found = FALSE THEN
+            sum ← sum + A[i]
+        END_IF
+    END_FOR
+
+    // elements in B not in A
+    FOR i FROM 0 TO M-1 DO
+        found ← FALSE
+
+        FOR j FROM 0 TO N-1 DO
+            IF B[i] = A[j] THEN
+                found ← TRUE
+            END_IF
+        END_FOR
+
+        IF found = FALSE THEN
+            sum ← sum + B[i]
+        END_IF
+    END_FOR
+
+    WRITE(sum)
+
+END

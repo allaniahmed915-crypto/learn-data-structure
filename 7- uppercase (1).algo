@@ -1,0 +1,55 @@
+ALGORITHME alterner_majuscule
+
+VAR
+    ch, result : CHAINE
+    i : ENTIER
+
+DEBUT
+
+    ECRIRE("Donner une chaine : ")
+    LIRE(ch)
+
+    result ← ""
+
+    POUR i ← 0 A LONGUEUR(ch)-1 FAIRE
+
+        SI i MOD 2 = 0 ALORS
+            result ← result + MAJUSCULE(ch[i])
+        SINON
+            result ← result + MINUSCULE(ch[i])
+        FINSI
+
+    FINPOUR
+
+    ECRIRE(result)
+
+FIN
+
+####################################"
+
+ALGORITHM alternate_uppercase
+
+VAR
+    ch, result : STRING
+    i : INTEGER
+
+BEGIN
+
+    WRITE("Enter a string: ")
+    READ(ch)
+
+    result ← ""
+
+    FOR i FROM 0 TO LENGTH(ch) - 1 DO
+
+        IF i MOD 2 = 0 THEN
+            result ← result + UPPERCASE(ch[i])
+        ELSE
+            result ← result + LOWERCASE(ch[i])
+        END_IF
+
+    END_FOR
+
+    WRITE(result)
+
+END
